@@ -1,0 +1,164 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-16T10:37:50.752570+00:00",
+  "sourceXMLSha256": "89a5e33227574e292bc22ed44e6f6f1c39516747516fee6ac845a17f22ed374b",
+  "privateSourcesProjected": 247,
+  "distinctOwnCodeIdentifiers": 247,
+  "newWordingsNotPreviouslyInUSDirectory": 247,
+  "sameWordingContextDocuments": 0,
+  "additionalContextsBeyondWordingHashes": 0,
+  "contextsBeyondGloballyNewWordings": 0,
+  "sourceOwnedOmissionDocuments": 0,
+  "sourceOwnedOmittedMarkers": 0,
+  "distinctRetainedBodyHashes": 247,
+  "newBodyNonWhitespaceCharacters": 368306,
+  "retainedLeaves": 11900,
+  "sourcePositionOmissions": 500,
+  "negativeCasesRejected": 2470,
+  "allActualSourceOmissionPartitionsChecked": true,
+  "allOwnOfficialBodyHeadingCreditMatched": true,
+  "originalSourceOrExistingRepositoriesChanged": false,
+  "normativeMedia": 0,
+  "partialTextSources": 0,
+  "normativeTablesOmittedAtSourcePositions": 0,
+  "sourceBoundURLAliases": 0,
+  "pinnedRendererSha256": "e0311d06165d3378755da57b0f12c6fd8624c6f2f3f6b89c2ba852e05ae2af65",
+  "pinsSha256": "ef587fe28354acd26a85916480f3054151e71abb56a680771636bbec65796bda",
+  "navigationAliases": [],
+  "newPublicPages": 0,
+  "scope": "Original English federal statutory text and factual source identification from OLRC Title51 Online@119-154. Official source metadata positiveLaw=yes; XML creation2026-04-17T11:20:06. All247 nonempty own Code contexts independently match their actual official heading,body andcredit without body citation-display exceptions or punctuation changes. All247 own identities andbody wordings are new to the checked US directory.29 licensing/proprietary/data-reference contexts andfour treaty-reference contexts are classified; no outside works,licence instruments,data archives,patent descriptions orfull agreements are imported. Original congressional credits,Statutes at Large references andsupplied renumbering links are retained. No normative figures,tables orformulas occur in the admitted source projection. Notes andother processing omissions are excluded with source-position notices. Credits,XML creation,release,retrieval andindividual commencement dates are separate. Official positive-law metadata is recorded butindividual present force,complete national coverage,human legal review andsearch indexing are not certified. RawZIP/XML remain private.",
+  "rightsSources": [
+    {
+      "url": "https://uscode.house.gov/us/usc/119-154/t17/s105/",
+      "resolvedURL": "https://uscode.house.gov/us/usc/119-154/t17/s105/",
+      "status": 200,
+      "bytes": 26149,
+      "sha256": "63a3e593138f21189461a4a20a8bb86ad726e551e975cdecdbbb6fb02cd106e3",
+      "startedAt": "2026-12-16T10:34:33.471628+00:00",
+      "retrievedAt": "2026-12-16T10:34:33.959611+00:00",
+      "headers": {
+        "Content-Type": "text/html",
+        "Last-Modified": "Mon, 07 Dec 2026 21:21:14 GMT",
+        "ETag": "\"0816de39086dd1:0\""
+      }
+    },
+    {
+      "url": "https://uscode.house.gov/about_code.html",
+      "resolvedURL": "https://uscode.house.gov/about_code.html",
+      "status": 200,
+      "bytes": 8317,
+      "sha256": "bb10d67dc6841c7ed50e99a7df3c8dea4b544421cd773f7f0e14831c6f68010b",
+      "startedAt": "2026-12-16T10:34:33.962553+00:00",
+      "retrievedAt": "2026-12-16T10:34:34.376491+00:00",
+      "headers": {
+        "Content-Type": "text/html",
+        "Last-Modified": "Mon, 07 Dec 2026 21:21:40 GMT",
+        "ETag": "\"0caecf29086dd1:0\""
+      }
+    },
+    {
+      "url": "https://www.govinfo.gov/about/policies",
+      "resolvedURL": "https://www.govinfo.gov/about/policies",
+      "status": 200,
+      "bytes": 64169,
+      "sha256": "d9e3a2f1cb4486ab4ecc4eff640f94f9a9bb8655ca71ff00694b236e7011ad1c",
+      "startedAt": "2026-12-16T10:34:34.377467+00:00",
+      "retrievedAt": "2026-12-16T10:34:34.825449+00:00",
+      "headers": {
+        "Content-Type": "text/html",
+        "Last-Modified": "Tue, 15 Dec 2026 20:28:05 GMT"
+      }
+    },
+    {
+      "url": "https://uscode.house.gov/us/usc/119-154/t1/s204/",
+      "resolvedURL": "https://uscode.house.gov/us/usc/119-154/t1/s204/",
+      "status": 200,
+      "bytes": 17187,
+      "sha256": "15a51c8f84fe9fb05925527c7b8ed2a2bc658d44066f9648ca10058e97cc6109",
+      "startedAt": "2026-12-16T10:34:34.829387+00:00",
+      "retrievedAt": "2026-12-16T10:34:35.236636+00:00",
+      "headers": {
+        "Content-Type": "text/html",
+        "Last-Modified": "Mon, 07 Dec 2026 21:21:00 GMT",
+        "ETag": "\"04615db9086dd1:0\""
+      }
+    },
+    {
+      "url": "https://uscode.house.gov/detailed_guide.html",
+      "resolvedURL": "https://uscode.house.gov/detailed_guide.html",
+      "status": 200,
+      "bytes": 47992,
+      "sha256": "edba8f962107156efcea6754f595b9b13664a86685763514614d9e2d1d16e893",
+      "startedAt": "2026-12-16T10:35:20.530631+00:00",
+      "retrievedAt": "2026-12-16T10:35:20.777777+00:00",
+      "headers": {
+        "Content-Type": "text/html",
+        "Last-Modified": "Mon, 07 Dec 2026 21:21:40 GMT",
+        "ETag": "\"0caecf29086dd1:0\""
+      }
+    },
+    {
+      "url": "https://uscode.house.gov/cite.html",
+      "resolvedURL": "https://uscode.house.gov/cite.html",
+      "status": 200,
+      "bytes": 7059,
+      "sha256": "87268fce942aa83106d63a172de769cbb52283b6da5916116b7609c7ec33d154",
+      "startedAt": "2026-12-16T10:35:20.781716+00:00",
+      "retrievedAt": "2026-12-16T10:35:21.205441+00:00",
+      "headers": {
+        "Content-Type": "text/html",
+        "Last-Modified": "Mon, 07 Dec 2026 21:21:40 GMT",
+        "ETag": "\"0caecf29086dd1:0\""
+      }
+    },
+    {
+      "url": "https://www.copyright.gov/comp3/",
+      "resolvedURL": "https://www.copyright.gov/comp3/",
+      "status": 200,
+      "bytes": 36913,
+      "sha256": "6f5ce7c9bc4909ab94c3b34b40b6c7c014956218d7cb5371e91c7ee298833387",
+      "startedAt": "2026-12-16T10:35:21.207419+00:00",
+      "retrievedAt": "2026-12-16T10:35:21.279893+00:00",
+      "headers": {
+        "Content-Type": "text/html",
+        "Last-Modified": "Thu, 18 Jun 2026 06:32:44 GMT"
+      }
+    },
+    {
+      "url": "https://www.copyright.gov/comp3/chap300/ch300-copyrightable-authorship.pdf",
+      "resolvedURL": "https://www.copyright.gov/comp3/chap300/ch300-copyrightable-authorship.pdf",
+      "status": 200,
+      "bytes": 641671,
+      "sha256": "363f7898364800c62b7a8457133955df3884cf5950510abaffecf656bd39c37d",
+      "startedAt": "2026-12-16T10:35:21.283859+00:00",
+      "retrievedAt": "2026-12-16T10:35:21.373770+00:00",
+      "headers": {
+        "Content-Type": "application/pdf",
+        "Last-Modified": "Wed, 02 Oct 2024 17:27:27 GMT",
+        "etag": "\"9ca87-62381c082e217\""
+      }
+    },
+    {
+      "url": "https://www.supremecourt.gov/opinions/19pdf/18-1150_7m58.pdf",
+      "resolvedURL": "https://www.supremecourt.gov/opinions/19pdf/18-1150_7m58.pdf",
+      "status": 200,
+      "bytes": 249837,
+      "sha256": "9ded90c0155c51f1b573df19db1a44cb73892118c012f1547b95d4e7cd173e86",
+      "startedAt": "2026-12-16T10:35:22.332761+00:00",
+      "retrievedAt": "2026-12-16T10:35:24.919556+00:00",
+      "headers": {
+        "Content-Type": "application/pdf",
+        "Last-Modified": "Mon, 27 Apr 2020 12:19:31 GMT",
+        "ETag": "\"80b871a8e1cd61:0\""
+      }
+    }
+  ],
+  "machineTranslatedBodies": 0,
+  "rawArchiveCopied": false,
+  "expandedXMLCopied": false,
+  "sourceArchiveURL": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc51@119-154.zip",
+  "sourceArchiveSha256": "d7148f92515b0d6872208f37f10568672f2aea26c91c22295a6ba9c2bb8b5bd3",
+  "sourceXMLBytes": 2858124,
+  "sourceXMLMember": "usc51.xml",
+  "humanLegalReview": false
+}

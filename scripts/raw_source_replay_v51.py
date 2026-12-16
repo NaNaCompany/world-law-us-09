@@ -1,0 +1,52 @@
+from pathlib import Path,PurePosixPath
+from collections import Counter
+import hashlib,json,re,zipfile,xml.etree.ElementTree as ET
+R=Path(__file__).resolve().parents[1]
+def load(n):return json.loads((R/n).read_text(encoding="utf-8-sig"))
+def sha(b):return hashlib.sha256(b if isinstance(b,bytes) else b.encode()).hexdigest()
+def verify_raw_release(rel,docs,p,archivepath):
+ rawprojected=retained=omitted=negative=0;aliasesSeen=set()
+ bound=load(rel['sourceReleasePath']+'source-review.json')
+ archivepath=archivepath;assert sha(archivepath.read_bytes())==rel['sourceArchiveSha256'];wanted={d['sourceXPath']:d for d in docs};seen=set();stack=[]
+ class CheckedStream:
+  def __init__(self,s):self.s=s;self.h=hashlib.sha256();self.size=0;self.tail=b''
+  def read(self,n=-1):
+   b=self.s.read(n);self.h.update(b);self.size+=len(b);v=self.tail+b;assert b'<!ENTITY' not in v and b'<!DOCTYPE' not in v;self.tail=v[-16:];assert self.size<=bound['sourceXMLBytes'];return b
+ with zipfile.ZipFile(archivepath) as archive:
+  for member in archive.infolist():
+   n=PurePosixPath(member.filename);assert not n.is_absolute() and '..' not in n.parts and '\\' not in member.filename and not(member.flag_bits&1)
+  assert archive.getinfo(rel['sourceXMLMember']).file_size==bound['sourceXMLBytes']
+  with archive.open(rel['sourceXMLMember']) as file:
+   checked=CheckedStream(file)
+   for event,n in ET.iterparse(checked,events=('start','end')):
+    tag=p.local(n.tag)
+    if event=='start':
+     if stack:stack[-1]['counts'][tag]+=1;path=stack[-1]['path']+'/'+tag+'['+str(stack[-1]['counts'][tag])+']'
+     else:path='/uscDoc[1]';assert n.get('identifier')=='/us/usc/t'+str(rel['codeTitle'])
+     stack.append({'node':n,'tag':tag,'path':path,'counts':Counter()});continue
+    frame=stack[-1];ancestors=[x['tag'] for x in stack[:-1]]
+    for alias in rel['navigationAliases']:
+     if tag=='section' and frame['path']==alias['sourceXPath']:
+      assert n.get('identifier')==alias['sourceIdentifier'] and sha(ET.tostring(n,encoding='utf-8'))==alias['sourceSubtreeXMLSha256']
+      representative=next(d for d in docs if d['sourceIdentifier']==alias['representativeSourceIdentifier'])
+      assert sha(p.normative_body(n))==representative['retainedStatutoryBodySha256'] and ''.join(n.find('{'+p.NAMESPACE+'}sourceCredit').itertext())==alias['ownSourceCredit']==representative['sourceCredit']
+      assert ''.join(n.find('{'+p.NAMESPACE+'}heading').itertext())==alias['ownHeading'];aliasesSeen.add(alias['sourceIdentifier'])
+    if tag=='section' and frame['path'] in wanted:
+     d=wanted[frame['path']];assert not any(x in ['note','notes'] for x in ancestors) and n.get('identifier')==d['sourceIdentifier'] and n.get('id')==d['sourceNodeID'] and not n.get('status')
+     assert sha(ET.tostring(n,encoding='utf-8'))==d['sourceSectionXMLSha256']
+     tree=p.xml_tree(n);html,text,structure,omissions=p.render(tree,d['sourcePage']);assert html==load('content/bodies/'+d['id']+'.json')['html'] and structure==d['structuredRendering'] and omissions==d['omissions'];proof=p.verify_projection(tree,html);assert proof==d['projection']
+     body=p.normative_body(n);assert sha(body)==d['retainedStatutoryBodySha256'] and len(''.join(body.split()))==d['retainedStatutoryBodyNonWhitespaceCharacters'];assert ''.join(n.find('{'+p.NAMESPACE+'}sourceCredit').itertext())==d['sourceCredit']
+     rawprojected+=1;retained+=proof['retainedLeaves'];omitted+=proof['omittedSubtrees'];seen.add(frame['path'])
+     if negative<min(16,len(docs)):
+      public=(R/d['localPath']).read_text(encoding='utf-8');assert html in public;bad,count=re.subn(r'(<span data-ul="\d+">)',r'\1CORRUPTED_PUBLIC_BODY',html,count=1);assert count==1
+      try:p.verify_projection(tree,bad)
+      except AssertionError:negative+=1
+      else:raise AssertionError('Actual public-body corruption accepted')
+    if 'section' not in ancestors:
+     if len(stack)>1:stack[-2]['node'].remove(n)
+     n.clear()
+    stack.pop()
+   assert checked.read(1)==b'' and not stack and checked.h.hexdigest()==rel['sourceXMLSha256'] and checked.size==bound['sourceXMLBytes']
+ assert aliasesSeen=={a['sourceIdentifier'] for a in rel['navigationAliases']}
+ assert seen==set(wanted) and rawprojected==rel['sourceSnapshots'] and retained==rel['retainedLeaves'] and omitted==rel['sourcePositionOmissions'] and negative==min(16,len(docs))
+ return {'sources':rawprojected,'retainedLeaves':retained,'omissions':omitted,'actualPublicCorruptionsRejected':negative}

@@ -9,17 +9,17 @@ def put(n,b):
  p=R/n;p.parent.mkdir(parents=True,exist_ok=True)
  if not p.exists() or p.read_bytes()!=b:p.write_bytes(b)
 def save(n,d):put(n,(json.dumps(d,ensure_ascii=False,indent=2)+'\n').encode())
-r=load('content/release.json');BASE=r['baseURL'];protected=load(r['protectedManifestPath'])['files'];assert len(protected)==2641
+r=load('content/release.json');BASE=r['baseURL'];protected=load(r['protectedManifestPath'])['files'];assert len(protected)==4536
 for n,v in protected.items():assert sha((R/n).read_bytes())==v['sha256'] and (R/n).stat().st_size==v['bytes']
 for n,h in r['sourceTemplateHashes'].items():assert sha((R/n).read_bytes())==h
 prefix=(R/'templates/page-prefix.tpl').read_text();suffix=(R/'templates/page-suffix.tpl').read_text()
 def page(title,url,lang,body):return prefix.replace('__TITLE__',escape(title)).replace('__CANONICAL__',escape(url)).replace('__LANG__',lang)+'<main>'+body+'</main>'+suffix
-snapshot=load(r['previousMutableSnapshotPath']);oldmanifest=json.loads(base64.b64decode(snapshot['filesBase64']['site-manifest.json']));assert len(oldmanifest['pages'])==1322
+snapshot=load(r['previousMutableSnapshotPath']);oldmanifest=json.loads(base64.b64decode(snapshot['filesBase64']['site-manifest.json']));assert len(oldmanifest['pages'])==2266
 mutableHTML={'index.html','en/index.html','zh/index.html','es/index.html','license/index.html'}
-pages={n:(R/n).read_text(encoding='utf-8') for n in oldmanifest['pages'] if n not in mutableHTML};assert len(pages)==1317
+pages={n:(R/n).read_text(encoding='utf-8') for n in oldmanifest['pages'] if n not in mutableHTML};assert len(pages)==2261
 languages={'ko':('','미국 법령'),'en':('en/','United States legal texts'),'zh':('zh/','美国法律资料'),'es':('es/','Textos jurídicos de Estados Unidos')}
-notice='Original English statutory snapshots. Menu languages do not translate legal bodies. Title49 has positive-law metadata; Title50 is a non-positive-law compilation. Source credits, XML creation, release and retrieval dates remain separate. Notes, figures, tables and formulas are omitted at marked source positions. Individual commencement and present legal force are not certified.'
-directories=list(r['previousPublication']['immutableReleaseDirectories']);releaseScopes=list(r['previousPublication'].get('sourceReleaseScopes',[{'base':r['previousPublication']['immutableReleaseDirectories'][0]['base'],'scope':r['previousSourceRelease']['sourceReuseScope']}]))
+notice='Original English statutory snapshots. Menu languages do not translate legal bodies. Titles49 and51 have positive-law metadata;Title50 is a non-positive-law compilation. Source credits,XML creation,release,retrieval andindividual commencement dates remain separate. Notes,figures,tables andformulas are omitted at marked source positions. Individual present legal force is not independently certified.'
+directories=list(r['previousPublication']['immutableReleaseDirectories']);releaseScopes=list(r['previousPublication']['sourceReleaseScopes']) if 'sourceReleaseScopes' in r['previousPublication'] else [{'base':r['previousPublication']['immutableReleaseDirectories'][0]['base'],'scope':r['previousSourceRelease']['sourceReuseScope']}]
 def sitemap(urls):return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+escape(u)+'</loc></url>\n' for u in urls)+'</urlset>\n').encode()
 for rel in r['newSourceReleases']:
  REL=rel['sourceReleasePath'];cat=load(rel['catalogPath']);docs=cat['documents'];assert len(docs)==rel['sourceSnapshots'] and sha((R/rel['catalogPath']).read_bytes())==rel['catalogSha256']
@@ -53,19 +53,19 @@ for rel in r['newSourceReleases']:
  directories.append({'base':BASE+REL,'sitemapURL':BASE+REL+'sitemap.xml','directoryHTMLPaths':{k:REL+p+'index.html' for k,(p,_) in languages.items()},'sourceSnapshots':len(docs),'codeSectionSnapshots':len(docs),'compiledActSections':0,'federalCourtRules':0,'sitemapURLs':len(fixed)})
  releaseScopes.append({'base':BASE+REL,'scope':rel['sourceReuseScope']})
 for lang,(path,label) in languages.items():
- current='<h1>'+escape(label)+'</h1><p class="scope">2250 original English Code contexts from Titles49 and50. '+notice+'</p><ol>'
+ current='<h1>'+escape(label)+'</h1><p class="scope">2497 original English Code contexts from Titles49,50 and51. '+notice+'</p><ol>'
  for entry in directories:current+='<li><a href="'+BASE+entry['directoryHTMLPaths'][lang].removesuffix('index.html')+'">'+escape(entry['base'].removeprefix(BASE).strip('/'))+' · '+str(entry['sourceSnapshots'])+' contexts</a></li>'
  current+='</ol><p><a href="https://nanalab.kr/world-law-portal/">World law portal</a> · <a href="'+BASE+'sitemap.xml">Sitemap</a> · <a href="'+BASE+'license/">Source and reuse</a> · <a href="'+BASE+'privacy/">Privacy</a></p>'
- pages[path+'index.html']=page(label+' · Titles49/50',BASE+path,lang,current)
-policy='<article><h1>Source and reuse</h1><p>'+notice+' One source is an explicitly partial text-only reproduction with one normative table omitted at its original position. Seventeen documents retain eighteen source-owned Omitted labels. Two earlier cumulative-remedies provisions retain their separate source contexts despite identical wording; three new source contexts repeat wording previously recorded in other Acts. Wording counts remain separate from original Code-context counts.</p><ul>'+''.join('<li><a href="'+e['base']+'license/">'+escape(e['base'].removeprefix(BASE).strip('/'))+'</a></li>' for e in directories)+'</ul><p><a href="'+BASE+'">Source directory</a> · <a href="'+BASE+'privacy/">Privacy</a></p></article>'
-pages['license/index.html']=page('Source and reuse · Titles49/50',BASE+'license/','en',policy)
+ pages[path+'index.html']=page(label+' · Titles49/50/51',BASE+path,lang,current)
+policy='<article><h1>Source and reuse</h1><p>'+notice+' One source is an explicitly partial text-only reproduction with one normative table omitted at its original position. Seventeen documents retain eighteen source-owned Omitted labels. Two earlier cumulative-remedies provisions retain their separate source contexts despite identical wording; three earlier source contexts repeat wording previously recorded in other Acts. Wording counts remain separate from original Code-context counts.</p><ul>'+''.join('<li><a href="'+e['base']+'license/">'+escape(e['base'].removeprefix(BASE).strip('/'))+'</a></li>' for e in directories)+'</ul><p><a href="'+BASE+'">Source directory</a> · <a href="'+BASE+'privacy/">Privacy</a></p></article>'
+pages['license/index.html']=page('Source and reuse · Titles49/50/51',BASE+'license/','en',policy)
 for n,h in pages.items():put(n,h.encode())
 def canonical(n):return BASE+('' if n=='index.html' else n[:-10] if n.endswith('/index.html') else n)
-urls=[canonical(n) for n in pages];assert len(urls)==len(set(urls))==2266;put('sitemap.xml',sitemap(urls))
-counts={**r['previousPublication']['counts'],**{'distinctCodeSections': 2250, 'distinctSourceIdentifiers': 2250, 'sourceSnapshotRecords': 2250, 'distinctRetainedBodyHashes': 2249, 'sourceTitlePackages': 2, 'codeTitlePackages': 2, 'sourceBatchPackages': 2, 'localNormativeBodyDocuments': 2249, 'sourceExcerptDocuments': 1, 'tableExcerptDocuments': 1, 'figureExcerptDocuments': 0, 'localLawDocuments': 2250, 'localHtmlPages': 2266, 'sitemapUrls': 2266, 'immutableReleaseSitemapURLs': 2260, 'sourcePositionOmissions': 4687, 'normativeTablesOmittedAtSourcePositions': 1, 'sourceOwnedOmissionDocuments': 17, 'sourceOwnedOmittedMarkers': 18, 'sameWordingDistinctContexts': 5, 'sameWordingAdditionalContextsBeyondUniqueHashes': 1, 'crossExistingSameWordingContextDocuments': 3, 'crossClassificationNavigationAliases': 0}}
+urls=[canonical(n) for n in pages];assert len(urls)==len(set(urls))==2518;put('sitemap.xml',sitemap(urls))
+counts={**r['previousPublication']['counts'],**{'distinctCodeSections': 2497, 'distinctSourceIdentifiers': 2497, 'sourceSnapshotRecords': 2497, 'distinctRetainedBodyHashes': 2496, 'sourceTitlePackages': 3, 'codeTitlePackages': 3, 'sourceBatchPackages': 3, 'localNormativeBodyDocuments': 2496, 'sourceExcerptDocuments': 1, 'tableExcerptDocuments': 1, 'figureExcerptDocuments': 0, 'localLawDocuments': 2497, 'localHtmlPages': 2518, 'sitemapUrls': 2518, 'immutableReleaseSitemapURLs': 2512, 'sourcePositionOmissions': 5187, 'normativeTablesOmittedAtSourcePositions': 1, 'sourceOwnedOmissionDocuments': 17, 'sourceOwnedOmittedMarkers': 18, 'sameWordingDistinctContexts': 5, 'sameWordingAdditionalContextsBeyondUniqueHashes': 1, 'crossExistingSameWordingContextDocuments': 3, 'crossClassificationNavigationAliases': 0}}
 pub={**r['previousPublication'],'asOf':r['asOf'],'counts':counts,'immutableReleaseDirectories':directories,'sourceFamily':'OLRC-USLM-Code-sections','sourceScope':notice,'sourceReleaseScopes':releaseScopes}
 for n in ['publication.json','publisher-status.json','collection-scope.json']:save(n,pub)
 save('site-manifest.json',{'repository':'world-law-us-09','pages':{n:sha(h) for n,h in pages.items()},'counts':counts})
 files=[p for p in R.rglob('*') if p.is_file() and '.git' not in p.parts];sizes=[p.stat().st_size for p in files];assert sum(sizes)<700000000 and max(sizes)<95000000
 for n,v in protected.items():assert sha((R/n).read_bytes())==v['sha256'],'Previous immutable file changed:'+n
-print(json.dumps({'builtHTML':2266,'sourceSnapshots':2250,'newSourceSnapshots':939,'newUniqueWordings':936,'navigationAliases':0,'candidateBytes':sum(sizes),'largestFileBytes':max(sizes),'oldImmutableFilesProtected':2641,'oldImmutableHTMLProtected':1317,'machineTranslatedBodies':0}),flush=True)
+print(json.dumps({'builtHTML':2518,'sourceSnapshots':2497,'newSourceSnapshots':247,'newUniqueWordings':247,'navigationAliases':0,'candidateBytes':sum(sizes),'largestFileBytes':max(sizes),'oldImmutableFilesProtected':4536,'oldImmutableHTMLProtected':2261,'machineTranslatedBodies':0}),flush=True)
