@@ -2,27 +2,27 @@
   "schemaVersion": 1,
   "repository": "world-law-us-09",
   "country": "US",
-  "asOf": "2026-12-16T11:09:35.823351+00:00",
+  "asOf": "2026-12-16T11:51:59.459695+00:00",
   "counts": {
-    "distinctCodeSections": 2668,
-    "distinctSourceIdentifiers": 2668,
-    "sourceSnapshotRecords": 2668,
-    "sourceTitlePackages": 4,
-    "codeTitlePackages": 4,
+    "distinctCodeSections": 3034,
+    "distinctSourceIdentifiers": 3034,
+    "sourceSnapshotRecords": 3034,
+    "sourceTitlePackages": 5,
+    "codeTitlePackages": 5,
     "appendixPackages": 0,
     "compiledActSections": 0,
     "federalCourtRules": 0,
-    "localNormativeBodyDocuments": 2667,
+    "localNormativeBodyDocuments": 3033,
     "sourceExcerptDocuments": 1,
     "tableExcerptDocuments": 1,
     "figureExcerptDocuments": 0,
-    "localLawDocuments": 2668,
-    "localHtmlPages": 2694,
-    "sitemapUrls": 2694,
-    "immutableReleaseSitemapURLs": 2688,
-    "sourcePositionOmissions": 5556,
-    "distinctRetainedBodyHashes": 2666,
-    "sourceBatchPackages": 4,
+    "localLawDocuments": 3034,
+    "localHtmlPages": 3065,
+    "sitemapUrls": 3065,
+    "immutableReleaseSitemapURLs": 3059,
+    "sourcePositionOmissions": 6292,
+    "distinctRetainedBodyHashes": 3032,
+    "sourceBatchPackages": 5,
     "normativeTablesOmittedAtSourcePositions": 1,
     "sourceOwnedOmissionDocuments": 19,
     "sourceOwnedOmittedMarkers": 20,
@@ -91,10 +91,25 @@
       "compiledActSections": 0,
       "federalCourtRules": 0,
       "sitemapURLs": 176
+    },
+    {
+      "base": "https://nanalab.kr/world-law-us-09/source-releases/us-title54-pl119-154-20261216-batch1/",
+      "sitemapURL": "https://nanalab.kr/world-law-us-09/source-releases/us-title54-pl119-154-20261216-batch1/sitemap.xml",
+      "directoryHTMLPaths": {
+        "ko": "source-releases/us-title54-pl119-154-20261216-batch1/index.html",
+        "en": "source-releases/us-title54-pl119-154-20261216-batch1/en/index.html",
+        "zh": "source-releases/us-title54-pl119-154-20261216-batch1/zh/index.html",
+        "es": "source-releases/us-title54-pl119-154-20261216-batch1/es/index.html"
+      },
+      "sourceSnapshots": 366,
+      "codeSectionSnapshots": 366,
+      "compiledActSections": 0,
+      "federalCourtRules": 0,
+      "sitemapURLs": 371
     }
   ],
   "sourceFamily": "OLRC-USLM-Code-sections",
-  "sourceScope": "Original English statutory snapshots. Menu languages do not translate legal bodies. Titles49/51 have positive-law metadata;Titles50/52 are non-positive-law compilations. Source credits,XML creation,release,retrieval andindividual commencement dates remain separate. Notes,figures,tables andformulas are omitted at source positions. Individual present legal force is not independently certified.",
+  "sourceScope": "Original English statutory snapshots. Menu languages do not translate legal bodies. Titles49,51 and54 have positive-law metadata; Titles50 and52 are non-positive-law compilations. Source credits, XML creation, release, retrieval and individual commencement dates remain separate. Notes, figures, tables and formulas are omitted at source positions. Individual present legal force is not independently certified.",
   "humanLegalReview": false,
   "currentLegalForceCertified": false,
   "allUserRequiredPublisherIntegrations": true,
@@ -116,6 +131,10 @@
     {
       "base": "https://nanalab.kr/world-law-us-09/source-releases/us-title52-pl119-154-20261216-batch1/",
       "scope": "Original English federal statutory text andfactual source identification from OLRC Title52 Online@119-154;positiveLaw=no,XML creation2026-03-26T12:30:07. All171 own Code contexts independently match official heading,body andcredit:170 direct plusone exact source-bound Pub.L.98-620 citation-display comparison. Original punctuation andRepealed labels remainunchanged.171 newidentities contain170 distinct newwordings;two separate grant-program report provisions inHAVA sections272/282 retainbothcontexts while countingtheir identical wording once. Five licensing references describegovernment offices orvoter identification;nineconstitutional ortransport-charter references do not importexternal works. Three legacycredits retainRevisedStatutes2003/2004 or1978reorganization references;the originallyunlinked RS2003credit remainsunlinked without inventeddate orURL. Two originalOmitted labels remainintact without reconstructingtext orinferringwhole-section repeal. Twelvelevel andtwoitem nodes matchpublishedsupported vocabulary andactualofficialbody. No normativemedia occur;notes andotherexcludedsubtrees aremarked atsourcepositions. Credits,XMLcreation,release,retrieval andcommencement dates remainseparate. No whole-title enactment,individualcurrentforce,completecoverage,humanreview orindexing certification. RawZIP/XML remainprivate."
+    },
+    {
+      "base": "https://nanalab.kr/world-law-us-09/source-releases/us-title54-pl119-154-20261216-batch1/",
+      "scope": "Original English federal statutory wording and factual source identification from OLRC Title54 Online@119-154. Official positive-law metadata is recorded; XML creation is2026-10-23T11:36:59. All366 own Code headings, bodies and credits match their actual official HTML directly. All366 own identities and retained body hashes are new to the checked U.S. directory. Eleven permit, trademark or public-domain-land contexts and eight constitutional, corporate-charter or compact references were classified. No private contracts, trademark artwork, photographs, survey reports, corporate bylaws, foreign compacts or other outside works are imported. Public-domain land is not treated as intellectual-property clearance. Two source-owned heading footnotes are excluded only from factual display-title metadata; original capitalization, source references and pinned rendering remain unchanged, with notes omitted at their actual positions. The operative phrase omitted from printing in100507 is preserved and is not a missing-text label. No normative media occur in the admitted projection. Editorial notes and other excluded subtrees receive position notices. Credits, XML creation, release, retrieval and individual commencement dates remain separate. Current force, complete national coverage, human review and search indexing are not certified. Raw ZIP/XML remain private."
     }
   ]
 }
