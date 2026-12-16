@@ -1,20 +1,20 @@
-"""Validate every source09 page and replay five exact original source editions."""
+"""Validate every source09 page and replay six exact original source editions."""
 from pathlib import Path
 from html.parser import HTMLParser
 from html import escape
 from urllib.parse import urljoin,urlsplit,unquote
 import hashlib,importlib.util,json,re,sys,xml.etree.ElementTree as ET
-from legacy_scope_replay_v54 import run_previous_public_assertions
-from raw_source_replay_v54 import verify_raw_release
+from legacy_scope_replay_v42_remainder import run_previous_public_assertions
+from raw_source_replay_v42_remainder import verify_raw_release
 R=Path(__file__).resolve().parents[1]
 def load(name):return json.loads((R/name).read_text(encoding='utf-8-sig'))
 def sha(b):return hashlib.sha256(b if isinstance(b,bytes) else b.encode()).hexdigest()
 def js(v):return json.dumps(v,ensure_ascii=False,separators=(',',':'))
 r=load('content/release.json');BASE=r['baseURL'];m=load('site-manifest.json');allDocs=load('content/documents.json')['documents'];assert BASE=='https://nanalab.kr/world-law-us-09/' and len(r['newSourceReleases'])==1
-assert len(allDocs)==len({d['id'] for d in allDocs})==len({d['sourceIdentifier'] for d in allDocs})==3034 and len({d['retainedStatutoryBodySha256'] for d in allDocs})==3032
-assert allDocs==sum((load(name)['documents'] for name in r['catalogParts']),[]) and sum(d['retainedStatutoryBodyNonWhitespaceCharacters'] for d in allDocs)==7535870
+assert len(allDocs)==len({d['id'] for d in allDocs})==len({d['sourceIdentifier'] for d in allDocs})==3162 and len({d['retainedStatutoryBodySha256'] for d in allDocs})==3159
+assert allDocs==sum((load(name)['documents'] for name in r['catalogParts']),[]) and sum(d['retainedStatutoryBodyNonWhitespaceCharacters'] for d in allDocs)==9523543
 for name in ['additions-catalog.json','document-manifest.json']:assert (R/name).read_bytes()==(R/'content/documents.json').read_bytes()
-protectedraw=(R/r['protectedManifestPath']).read_bytes();assert sha(protectedraw)==r['protectedManifestSha256'];protected=json.loads(protectedraw)['files'];assert len(protected)==5406
+protectedraw=(R/r['protectedManifestPath']).read_bytes();assert sha(protectedraw)==r['protectedManifestSha256'];protected=json.loads(protectedraw)['files'];assert len(protected)==6155
 for name,v in protected.items():raw=(R/name).read_bytes();assert sha(raw)==v['sha256'] and len(raw)==v['bytes'],name
 for name,digest in r['sourceTemplateHashes'].items():assert sha((R/name).read_bytes())==digest
 class Page(HTMLParser):
@@ -26,7 +26,7 @@ class Page(HTMLParser):
   if t=='meta' and a.get('name','').lower()=='robots':self.robots.append(a.get('content',''))
   if t=='meta' and a.get('http-equiv','').lower()=='refresh':self.refresh.append(a.get('content'))
 def canonical(name):return BASE+('' if name=='index.html' else name[:-10] if name.endswith('/index.html') else name)
-assert set(m['pages'])=={p.relative_to(R).as_posix() for p in R.rglob('*.html')} and len(m['pages'])==3065
+assert set(m['pages'])=={p.relative_to(R).as_posix() for p in R.rglob('*.html')} and len(m['pages'])==3198
 parsed={};links=0
 for name,digest in m['pages'].items():
  raw=(R/name).read_bytes();assert sha(raw)==digest;text=raw.decode();page=Page();page.feed(text);page.close();parsed[name]=page
@@ -39,25 +39,25 @@ for name,digest in m['pages'].items():
   if absolute.startswith(BASE):
    rel=unquote(urlsplit(absolute).path[len(urlsplit(BASE).path):]);rel+='index.html' if not rel or rel.endswith('/') else '';assert (R/rel).is_file(),(name,u);links+=1
 for d in allDocs:
- assert d['country']=='US' and d['repository']=='world-law-us-09' and d['kind']=='statutory-code-section' and d['codeTitle'] in [49,50,51,52,54] and d['documentLanguage']=='en' and d['machineTranslation'] is False
+ assert d['country']=='US' and d['repository']=='world-law-us-09' and d['kind']=='statutory-code-section' and d['codeTitle'] in [42,49,50,51,52,54] and d['documentLanguage']=='en' and d['machineTranslation'] is False
  assert d['sourceIdentifier']=='/us/usc/t'+str(d['codeTitle'])+'/s'+d['sectionNumber'] and d['canonicalUrl']==BASE+d['localPath']
  assert d['effectiveDate'] is None and d['originalExecutionDate'] is None and not d['currentLegalForceCertified'] and not d['authoritativePromulgatedOriginal']
  body=load('content/bodies/'+d['id']+'.json')['html'];html=(R/d['localPath']).read_text(encoding='utf-8');assert sha(body)==d['structuredRendering']['htmlSha256'] and html.count(body)==1
  for token in ['<h1>'+escape(d['title'])+'</h1>',escape(d['sourceCredit']),escape(d['sourceIdentifier']),escape(d['sourcePage']),escape(d['versionLabel'])]:assert token in html,d['id']
-assert len(sys.argv) in [1,6],'Supply exact official Title49,Title50,Title51,Title52 andTitle54 ZIPs,or none for structure-only verification'
-previous=run_previous_public_assertions(R,r,[Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3]),Path(sys.argv[4])] if len(sys.argv)==6 else None);assert previous['passed'] and previous['originalGuardUnmodified']
+assert len(sys.argv) in [1,7],'Supply exact official Title49,Title50,Title51,Title52,Title54 andTitle42 ZIPs,or none for structure-only verification'
+previous=run_previous_public_assertions(R,r,[Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3]),Path(sys.argv[4]),Path(sys.argv[5])] if len(sys.argv)==7 else None);assert previous['passed'] and previous['originalGuardUnmodified']
 newDocs=[];rawResults=[]
 for rel in r['newSourceReleases']:
- REL=rel['sourceReleasePath'];docs=load(rel['catalogPath'])['documents'];newDocs+=docs;assert len(docs)==366 and sha((R/rel['catalogPath']).read_bytes())==rel['catalogSha256'] and sha((R/(REL+'source-review.json')).read_bytes())==rel['sourceReviewSha256']
- assert rel['codeTitle']==54 and rel['positiveLawMetadata']=='yes' and rel['sourceXMLCreatedMetadata']=='2026-10-23T11:36:59' and not rel['navigationAliases']
- assert sha((R/rel['rendererScript']).read_bytes())==rel['rendererSha256'] and sha((R/'scripts/source_projection_us_title54-pins.json').read_bytes())==rel['pinsSha256']
- spec=importlib.util.spec_from_file_location('pinned54',R/rel['rendererScript']);p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p);assert p.VERSION=='uslm-section-text-v54-title54'==load('scripts/source_projection_us_title54-pins.json')['renderer']
- review=load(REL+'source-review.json');assert review['passed'] and review['privateSourcesProjected']==366 and review['negativeCasesRejected']==3660 and review['partialTextSources']==0 and review['normativeTablesOmittedAtSourcePositions']==0 and not review['rawArchiveCopied'] and not review['expandedXMLCopied']
- assert sum(d['retainedStatutoryBodyNonWhitespaceCharacters'] for d in docs)==413281 and sum(d['projection']['retainedLeaves'] for d in docs)==14884 and sum(len(d['omissions']) for d in docs)==736
- pins=load(rel['contextPinsPath']);assert sha((R/rel['contextPinsPath']).read_bytes())==rel['contextPinsSha256'] and len(pins)==366
+ REL=rel['sourceReleasePath'];docs=load(rel['catalogPath'])['documents'];newDocs+=docs;assert len(docs)==128 and sha((R/rel['catalogPath']).read_bytes())==rel['catalogSha256'] and sha((R/(REL+'source-review.json')).read_bytes())==rel['sourceReviewSha256']
+ assert rel['codeTitle']==42 and rel['positiveLawMetadata']=='no' and rel['sourceXMLCreatedMetadata']=='2026-11-27T09:23:31' and not rel['navigationAliases']
+ assert sha((R/rel['rendererScript']).read_bytes())==rel['rendererSha256'] and sha((R/'scripts/source_projection_us_title42_remainder-pins.json').read_bytes())==rel['pinsSha256']
+ spec=importlib.util.spec_from_file_location('pinned42_remainder',R/rel['rendererScript']);p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p);assert p.VERSION=='uslm-section-text-v42-title42-remainder'==load('scripts/source_projection_us_title42_remainder-pins.json')['renderer']
+ review=load(REL+'source-review.json');assert review['passed'] and review['privateSourcesProjected']==128 and review['negativeCasesRejected']==1280 and review['partialTextSources']==0 and review['normativeTablesOmittedAtSourcePositions']==0 and not review['rawArchiveCopied'] and not review['expandedXMLCopied']
+ assert sum(d['retainedStatutoryBodyNonWhitespaceCharacters'] for d in docs)==1987673 and sum(d['projection']['retainedLeaves'] for d in docs)==48878 and sum(len(d['omissions']) for d in docs)==399
+ pins=load(rel['contextPinsPath']);assert sha((R/rel['contextPinsPath']).read_bytes())==rel['contextPinsSha256'] and len(pins)==128
  for d in docs:
-  assert d['codeTitle']==54 and d['sourceSha256']==rel['sourceXMLSha256'] and d['archiveSha256']==rel['sourceArchiveSha256'] and d['sourceReleaseIdentifier']=='Online@119-154'
-  assert d['positiveLawTitleMetadataObserved'] and not d['titleEnactedAsWholeAsserted'] and not d['sourceTitleCodificationReview']['nonPositiveCompilation'] and d['sourceTitleCodificationReview']['positiveLawCodificationObserved']
+  assert d['codeTitle']==42 and d['sourceSha256']==rel['sourceXMLSha256'] and d['archiveSha256']==rel['sourceArchiveSha256'] and d['sourceReleaseIdentifier']=='Online@119-154'
+  assert not d['positiveLawTitleMetadataObserved'] and not d['titleEnactedAsWholeAsserted'] and d['sourceTitleCodificationReview']['nonPositiveCompilation'] and not d['sourceTitleCodificationReview']['positiveLawCodificationObserved']
   assert d['sourceXMLCreatedMetadata']==rel['sourceXMLCreatedMetadata'] and d['sourceCredit'] and not d['ownSourceCreditAbsent'] and not d['originalSourceCreditInventedOrRestored']
   assert d['sourceReuseReview']['policy']=='US-government-legislative-text-17USC105' and d['sourceReuseReview']['retainedBodyOnlyApproved'] and not d['sourceReuseReview']['privateWorksOrRawArchiveLicensed']
   assert d['structuredRendering']['sourceTreeSha256'] in p.APPROVED_TREES and p.APPROVED_TREES[d['structuredRendering']['sourceTreeSha256']]['officialURL']==d['sourcePage']
@@ -65,27 +65,30 @@ for rel in r['newSourceReleases']:
   html=(R/d['localPath']).read_text(encoding='utf-8');media=[x for x in d['omissions'] if x['reason'] in ['table','figure','formula']]
   assert not d['officialSourceExcerpt'] and d['sourceExcerptMediaReasons']==[] and not media
   assert bool(d['sourcePreexistingOmission'])==('data-source-owned-omission="true"' in html) and bool(d['crossExistingSameWordingDifferentContext'])==('data-same-wording-distinct-context="true"' in html)
-  cross=d['crossExistingSameWordingDifferentContext'];assert d['sameWordingDifferentContext'] is None and d['globalNewWording']==d['globalNewWordingRepresentative']==(not bool(cross)) and d['wordingPreviouslyPresentBeforeBatch']==bool(cross)
-  if cross:assert cross['retainedBodySHA256']==d['retainedStatutoryBodySha256'] and not cross['newLegalWordingCounted'] and all(v['retainedStatutoryBodySha256']==d['retainedStatutoryBodySha256'] and v['sourceCredit']!=d['sourceCredit'] for v in cross['existingRecords'])
-  inline=d['headingInlineReferenceReview']
-  if inline:
-   expected={'200104':('fn002016','Federal interagency council on outdoor recreation'),'308401':('fn002030','Definition of network')}
-   idref,display=expected[d['sectionNumber']];assert inline['referenceAttributes']=={'class':'footnoteRef','idref':idref} and inline['noteAttributes']=={'type':'footnote','id':idref} and inline['displayHeading']==display and not inline['editorialCorrectionAppliedToOriginalWording'] and not inline['noteTextReproducedInPublicMetadata']
-   assert d['title']=='54 U.S.C. §'+d['sectionNumber']+' — '+display and 'So in original.' not in d['title'] and 'data-uo=' in html
+  assert d['crossExistingSameWordingDifferentContext'] is None and not d['wordingPreviouslyPresentBeforeBatch'] and d['headingInlineReferenceReview'] is None
+  pair=d['sameWordingDifferentContext']
+  if pair:
+   assert d['sourceIdentifier'] in ['/us/usc/t42/s295o–2','/us/usc/t42/s296f'] and pair['wordingCountedOnce'] and pair['retainedBodySHA256']==d['retainedStatutoryBodySha256']
+   assert {x['sourceIdentifier'] for x in pair['members']}=={'/us/usc/t42/s295o–2','/us/usc/t42/s296f'} and len({x['ownSourceCredit'] for x in pair['members']})==2 and 'data-same-wording-source-context="true"' in html
+   assert d['globalNewWording']==d['globalNewWordingRepresentative']==(d['sourceIdentifier']=='/us/usc/t42/s295o–2') and d['distinctWordingCountedOnceWithinBatch']
+  else:assert d['globalNewWording'] and d['globalNewWordingRepresentative'] and not d['distinctWordingCountedOnceWithinBatch']
+  for mapping in d['sourceBoundBodyCitationPresentationMappings']:
+   assert mapping['sourceIdentifier']==d['sourceIdentifier'] and mapping['originalBodySHA256']==d['retainedStatutoryBodySha256'] and not mapping['sourceOrRenderedBodyNormalizationAllowed'] and mapping['onlyComparisonOfTheseExactObservedReferences']
+   assert mapping['actualHTMLToken']==mapping['originalToken'].replace('–','-') and mapping['occurrences']==len(mapping['sourceBodyCitationReferences'])
   alias=d['officialIndexAddressAlias']
   if alias:assert alias['originalSourceIdentifier']==d['sourceIdentifier'] and alias['originalPrintedNumber']==d['sectionNumber'] and alias['officialURL']==d['sourcePage']
   for path in [REL+x+'index.html' for x in ['','en/','zh/','es/']]:assert parsed[path].links.count(d['canonicalUrl'])==1
- fixed=[n.text for n in ET.parse(R/REL/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')];assert len(fixed)==len(set(fixed))==371 and set(fixed)=={d['canonicalUrl'] for d in docs}|{BASE+REL+x for x in ['','en/','zh/','es/','license/']}
- if len(sys.argv)==6:rawResults.append(verify_raw_release(rel,docs,p,Path(sys.argv[5])))
-assert len(newDocs)==len({d['retainedStatutoryBodySha256'] for d in newDocs})==366 and sum(d['globalNewWordingRepresentative'] for d in newDocs)==366
-assert not any(d['sourcePreexistingOmission'] or d['crossExistingSameWordingDifferentContext'] or d['officialIndexAddressAlias'] or d['sourceBoundBodyCitationPresentationMappings'] for d in newDocs)
-
-assert sum(bool(d['headingInlineReferenceReview']) for d in newDocs)==2
-urls=[n.text for n in ET.parse(R/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')];assert len(urls)==len(set(urls))==3065 and set(urls)=={canonical(name) for name in m['pages']}
+ fixed=[n.text for n in ET.parse(R/REL/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')];assert len(fixed)==len(set(fixed))==133 and set(fixed)=={d['canonicalUrl'] for d in docs}|{BASE+REL+x for x in ['','en/','zh/','es/','license/']}
+ if len(sys.argv)==7:rawResults.append(verify_raw_release(rel,docs,p,Path(sys.argv[6])))
+assert len(newDocs)==128 and len({d['retainedStatutoryBodySha256'] for d in newDocs})==127 and sum(d['globalNewWordingRepresentative'] for d in newDocs)==127
+assert not any(d['sourcePreexistingOmission'] or d['crossExistingSameWordingDifferentContext'] or d['headingInlineReferenceReview'] for d in newDocs)
+assert sum(bool(d['sameWordingDifferentContext']) for d in newDocs)==2 and sum(bool(d['officialIndexAddressAlias']) for d in newDocs)==74
+assert sum(bool(d['sourceBoundBodyCitationPresentationMappings']) for d in newDocs)==20 and sum(x['occurrences'] for d in newDocs for x in d['sourceBoundBodyCitationPresentationMappings'])==21
+urls=[n.text for n in ET.parse(R/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')];assert len(urls)==len(set(urls))==3198 and set(urls)=={canonical(name) for name in m['pages']}
 assert 'User-agent: *\nAllow: /' in (R/'robots.txt').read_text() and BASE+'sitemap.xml' in (R/'robots.txt').read_text()
 for name in ['publication.json','publisher-status.json','collection-scope.json']:
- pub=load(name);assert pub['counts']==m['counts'] and pub['counts']['sourceSnapshotRecords']==3034 and pub['counts']['localHtmlPages']==3065 and pub['counts']['sourceExcerptDocuments']==1 and pub['counts']['normativeTablesOmittedAtSourcePositions']==1 and len(pub['immutableReleaseDirectories'])==5 and not pub['humanLegalReview'] and not pub['currentLegalForceCertified']
+ pub=load(name);assert pub['counts']==m['counts'] and pub['counts']['sourceSnapshotRecords']==3162 and pub['counts']['localHtmlPages']==3198 and pub['counts']['sourceExcerptDocuments']==1 and pub['counts']['normativeTablesOmittedAtSourcePositions']==1 and len(pub['immutableReleaseDirectories'])==6 and not pub['humanLegalReview'] and not pub['currentLegalForceCertified']
 sizes=[p.stat().st_size for p in R.rglob('*') if p.is_file() and '.git' not in p.parts];files=len(sizes);assert sum(sizes)<700000000 and max(sizes)<95000000 and not list(R.rglob('*.zip'))
 totals={key:sum(v[key] for v in rawResults) for key in ['sources','retainedLeaves','omissions','actualPublicCorruptionsRejected']}
-if len(sys.argv)==6:assert totals=={'sources':366,'retainedLeaves':14884,'omissions':736,'actualPublicCorruptionsRejected':16}
-print(json.dumps({'passed':True,'htmlPages':3065,'localLinks':links,'sourceSnapshots':3034,'newSourceSnapshots':366,'newUniqueWordings':366,'distinctRetainedBodyHashes':3032,'bodyCharacters':7535870,'rawOfficialSourcesReprojected':previous['rawOfficialSourcesReprojected']+totals['sources'],'retainedLeaves':previous['retainedLeaves']+totals['retainedLeaves'],'omissions':previous['omissions']+totals['omissions'],'actualPublicBodyCorruptionsRejected':previous['actualPublicBodyCorruptionsRejected']+totals['actualPublicCorruptionsRejected'],'previousStrictReplay':previous,'oldImmutableFilesProtected':5406,'oldImmutableHTMLProtected':2689,'allPublisherIntegrationsAndNoscriptAndLocalGuardChecked':True,'capacity':{'files':files,'candidateBytes':sum(sizes),'largestFileBytes':max(sizes)}}),flush=True)
+if len(sys.argv)==7:assert totals=={'sources':128,'retainedLeaves':48878,'omissions':399,'actualPublicCorruptionsRejected':16}
+print(json.dumps({'passed':True,'htmlPages':3198,'localLinks':links,'sourceSnapshots':3162,'newSourceSnapshots':128,'newUniqueWordings':127,'distinctRetainedBodyHashes':3159,'bodyCharacters':9523543,'rawOfficialSourcesReprojected':previous['rawOfficialSourcesReprojected']+totals['sources'],'retainedLeaves':previous['retainedLeaves']+totals['retainedLeaves'],'omissions':previous['omissions']+totals['omissions'],'actualPublicBodyCorruptionsRejected':previous['actualPublicBodyCorruptionsRejected']+totals['actualPublicCorruptionsRejected'],'previousStrictReplay':previous,'oldImmutableFilesProtected':6155,'oldImmutableHTMLProtected':3060,'allPublisherIntegrationsAndNoscriptAndLocalGuardChecked':True,'capacity':{'files':files,'candidateBytes':sum(sizes),'largestFileBytes':max(sizes)}}),flush=True)

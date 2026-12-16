@@ -19,3 +19,7 @@ Add171 independently matched Code contexts and170 new wordings. Two HAVA report 
 ## 2026-12-16 - Title54 original-text append
 
 Adds 366 independently matched original Code contexts and 366 new wordings. Eleven private-material references, eight legal/charter/compact contexts and two exact editorial heading notes were reviewed. Display titles omit only the pinned editorial markers and notes; original capitalization and source rendering remain unchanged. Rejects 3,660 private corruptions. Preserves all 2,668 previous originals, 2,689 immutable HTML pages and 5,406 files. Full five-ZIP replay, unchanged predecessor guards, capacity, deterministic rebuild and exact Git/Pages/public-entity verification remain required.
+
+## 2026-12-16 - Title42 missing-source append, batch1
+
+Adds128 independently matched original Code contexts and127 new wordings. Twenty repeal-caption display differences bind21 exact source references; original wording is unchanged. Preserves the separate health-professions/nursing technical-assistance provisions and counts their identical wording once. Reviews85 private-material contexts,7 legal references,167 dated-Act credit references and74 actual official URL spellings. Rejects1280 private corruptions. Keeps3034 prior originals,3060 immutable HTML pages and6155 protected files. Full six-ZIP replay, unchanged predecessor guards, capacity, deterministic rebuild and exact Git/Pages/public-entity verification are required.
