@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "repository": "world-law-us-09",
+  "country": "US",
+  "asOf": "2026-12-16T09:25:19.641937+00:00",
+  "counts": {
+    "distinctCodeSections": 1311,
+    "distinctSourceIdentifiers": 1311,
+    "sourceSnapshotRecords": 1311,
+    "sourceTitlePackages": 1,
+    "codeTitlePackages": 1,
+    "appendixPackages": 0,
+    "compiledActSections": 0,
+    "federalCourtRules": 0,
+    "localNormativeBodyDocuments": 1311,
+    "sourceExcerptDocuments": 0,
+    "tableExcerptDocuments": 0,
+    "figureExcerptDocuments": 0,
+    "localLawDocuments": 1311,
+    "localHtmlPages": 1322,
+    "sitemapUrls": 1322,
+    "immutableReleaseSitemapURLs": 1316,
+    "sourcePositionOmissions": 2736
+  },
+  "immutableReleaseDirectories": [
+    {
+      "base": "https://nanalab.kr/world-law-us-09/source-releases/us-title49-pl119-154-20261216-batch1/",
+      "sitemapURL": "https://nanalab.kr/world-law-us-09/source-releases/us-title49-pl119-154-20261216-batch1/sitemap.xml",
+      "directoryHTMLPaths": {
+        "ko": "source-releases/us-title49-pl119-154-20261216-batch1/index.html",
+        "en": "source-releases/us-title49-pl119-154-20261216-batch1/en/index.html",
+        "zh": "source-releases/us-title49-pl119-154-20261216-batch1/zh/index.html",
+        "es": "source-releases/us-title49-pl119-154-20261216-batch1/es/index.html"
+      },
+      "sourceSnapshots": 1311,
+      "codeSectionSnapshots": 1311,
+      "compiledActSections": 0,
+      "federalCourtRules": 0,
+      "sitemapURLs": 1316
+    }
+  ],
+  "sourceFamily": "OLRC-USLM-positive-law-code-sections",
+  "sourceScope": "Verified original English federal statutory wording and factual identification from OLRC Title49 Online@119-154; positiveLaw=yes,XML creation2026-05-04T10:23:06. All1311 nonempty own Code contexts matched their official heading,body andcredit:1308 direct,one unchanged-request transient403 recovery,andtwo exact source-bound citation-display comparisons;original punctuation unchanged.1311 body pages retain1310 unique body hashes/new wordings within the checked US directory. Two cumulative-remedies provisions have different underlying sections andcarrier parts;both contexts remain withreciprocal links,wording countedonce.66 private-material and43 charter/compact/treaty/constitutional-reference contexts individually classified;only matched congressional wording reproduced,no outside private works orfull instruments. Four source headings contain editorial footnotes:notes omitted at source positions,suggested editorial corrections notapplied;display metadata excludes those notes. One ordinary omitted-inflatable-restraints phrase is not a source text omission. Known item/subitem vocabulary,hierarchy,attributes andsource strings remain exact. Notes,figures,tables andformulas excluded at marked source positions;no normative media occurs. Source credits,XML creation,release-point and retrieval dates separate. RawZIP/XML private. Positive-law metadata does not independently certify individual commencement,present legal force,national completeness,human review orindexing.",
+  "humanLegalReview": false,
+  "currentLegalForceCertified": false,
+  "allUserRequiredPublisherIntegrations": true,
+  "rawArchivePublished": false,
+  "expandedXMLPublished": false
+}
