@@ -11,3 +11,7 @@ Adds939 independently observed original Code contexts,939 within-batch body hash
 ## 2026-12-16 — Title51 append candidate
 
 Adds247 independently matched original Code contexts and247 globally new wordings. Positive-law metadata,actual own credits andsupplied renumbering references are retained.29private-material andfour treaty-reference contexts were classified without importing outside works.2,470private corruptions rejected. All2,250previous originals,2,261immutableHTML and4,536immutablefiles remain protected. Full exact threeZIP replay,build,idempotence,capacity andGit/Pages/public-entity checks remain required.
+
+## 2026-12-16 — Title52 original-text append
+
+Add171 independently matched Code contexts and170 new wordings. Two HAVA report provisions retain distinct research-grant andpilot-program scopes despite identical wording. Two original Omitted labels remain intact. Five licensing,nine constitutional/transport,three legacy-credit andone unlinked RS2003 contexts are reviewed. Twelve level/two item nodes retain their exact source structure. One exact source-bound citation-display difference is comparison-only;original punctuation is unchanged. Reject1,710 private corruptions. Protect all2,497previous originals,2,513immutableHTML and5,047files. Full four-ZIP replay,unchanged predecessor guard,capacity,idempotence,exact Git/Pages/allpublic HTTP anddirectory/main connection remain required.
