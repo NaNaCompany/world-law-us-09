@@ -2,33 +2,33 @@
   "schemaVersion": 1,
   "repository": "world-law-us-09",
   "country": "US",
-  "asOf": "2026-12-16T13:53:36.812206+00:00",
+  "asOf": "2026-12-16T15:11:07.816642+00:00",
   "counts": {
-    "distinctCodeSections": 3633,
-    "distinctSourceIdentifiers": 3633,
-    "sourceSnapshotRecords": 3633,
+    "distinctCodeSections": 3878,
+    "distinctSourceIdentifiers": 3878,
+    "sourceSnapshotRecords": 3878,
     "sourceTitlePackages": 6,
     "codeTitlePackages": 6,
     "appendixPackages": 0,
     "compiledActSections": 0,
     "federalCourtRules": 0,
-    "localNormativeBodyDocuments": 3632,
-    "sourceExcerptDocuments": 1,
-    "tableExcerptDocuments": 1,
+    "localNormativeBodyDocuments": 3838,
+    "sourceExcerptDocuments": 40,
+    "tableExcerptDocuments": 40,
     "figureExcerptDocuments": 0,
-    "localLawDocuments": 3633,
-    "localHtmlPages": 3674,
-    "sitemapUrls": 3674,
-    "immutableReleaseSitemapURLs": 3668,
-    "sourcePositionOmissions": 8080,
-    "distinctRetainedBodyHashes": 3625,
-    "sourceBatchPackages": 7,
-    "normativeTablesOmittedAtSourcePositions": 1,
-    "sourceOwnedOmissionDocuments": 19,
-    "sourceOwnedOmittedMarkers": 20,
-    "sameWordingDistinctContexts": 19,
-    "sameWordingAdditionalContextsBeyondUniqueHashes": 8,
-    "crossExistingSameWordingContextDocuments": 3,
+    "localLawDocuments": 3878,
+    "localHtmlPages": 3924,
+    "sitemapUrls": 3924,
+    "immutableReleaseSitemapURLs": 3918,
+    "sourcePositionOmissions": 8827,
+    "distinctRetainedBodyHashes": 3869,
+    "sourceBatchPackages": 8,
+    "normativeTablesOmittedAtSourcePositions": 96,
+    "sourceOwnedOmissionDocuments": 89,
+    "sourceOwnedOmittedMarkers": 100,
+    "sameWordingDistinctContexts": 28,
+    "sameWordingAdditionalContextsBeyondUniqueHashes": 9,
+    "crossExistingSameWordingContextDocuments": 12,
     "crossClassificationNavigationAliases": 0
   },
   "immutableReleaseDirectories": [
@@ -136,6 +136,21 @@
       "compiledActSections": 0,
       "federalCourtRules": 0,
       "sitemapURLs": 476
+    },
+    {
+      "base": "https://nanalab.kr/world-law-us-09/source-releases/us-title42-pl119-154-20261216-complex-batch3/",
+      "sitemapURL": "https://nanalab.kr/world-law-us-09/source-releases/us-title42-pl119-154-20261216-complex-batch3/sitemap.xml",
+      "directoryHTMLPaths": {
+        "ko": "source-releases/us-title42-pl119-154-20261216-complex-batch3/index.html",
+        "en": "source-releases/us-title42-pl119-154-20261216-complex-batch3/en/index.html",
+        "zh": "source-releases/us-title42-pl119-154-20261216-complex-batch3/zh/index.html",
+        "es": "source-releases/us-title42-pl119-154-20261216-complex-batch3/es/index.html"
+      },
+      "sourceSnapshots": 245,
+      "codeSectionSnapshots": 245,
+      "compiledActSections": 0,
+      "federalCourtRules": 0,
+      "sitemapURLs": 250
     }
   ],
   "sourceFamily": "OLRC-USLM-Code-sections",
@@ -173,6 +188,10 @@
     {
       "base": "https://nanalab.kr/world-law-us-09/source-releases/us-title42-pl119-154-20261216-remainder-batch2/",
       "scope": "Original English federal legislative wording andfactual own source-identification from OLRC non-positive-law Title42 Online@119-154. No entire-title enactment asserted. All471 own headings andcredits match actual official HTML:400 direct body matches;70 source-bound citation display cases with107 occurrences,including one operative citation17941;one reserved XML placeholder1397ee(a)(1)(B) absent from HTML. Preserve original XML numbering/rendered words andposition-specific note omission; a separate factual processing notice is required. No global punctuation normalization or missing wording reconstruction.210 dated Act credits in22 supplied forms are preserved,including2183 Aug.20,1954 without guessing Aug.30. Review335 private-material keyword contexts (105 special/230 licensing-only) and24 legal-reference contexts; no external private standard,compendium,report,data,agreement,manuscript,artwork,constitution,treaty orcompact copied orcleared.471 new source contexts include5 distinct-program identical-sentence pairs:466 new wordings. Section9607 omitted is ordinary liability language. No normative media in this selected batch. Notes/other excluded subtrees receive positional notices. Existing originals/history remain byte-preserved. No national completeness,current force,individual commencement,human legal review orindexing guarantee. Raw ZIP/XML remain private."
+    },
+    {
+      "base": "https://nanalab.kr/world-law-us-09/source-releases/us-title42-pl119-154-20261216-complex-batch3/",
+      "scope": "Original English retained federal Code wording andfactual own attribution from official OLRC non-positive-law Title42 Online@119-154. No whole-title enactment,current force orindividual commencement inferred. All245 own headings,bodies andcredits independently match official HTML after exact source-bound comparisons:10 repeal-caption citation cases/15occurrences and39 partial-text sources/95table omissions. Twenty-five XML table-owned footnote groups correspond to59 adjacent official HTML blocks;only those exact blocks areexcluded from comparison andalltable/footnote words remain excluded from public rendering/metadata. Eight source headings preserve benign ref/date/subscript markup without editorial removal. Preserve121legacy credit contexts,6unlinked own Revised Statutes credits,and273dated-Act references across116forms without guessed dates orURLs. Review19private-material and13legal-reference contexts;no outside private standard,compendium,report,data,licence agreement,treaty,compact,charter orcommentary imported. Seventy source sections retain80original Omitted labels andgrouped range notation;no missing wording reconstructed orwhole-section repeal inferred. All245 newownCode contexts arepreserved;244within-batch hashes and236newglobal wordings. Nine repeat sentences inother independently enacted program scopes;two also form one within-batch pair. Count overlapping relationships byunique sourcecontext,not twice. Existing originals/history staybyte-preserved. Notes/media exclusions receive source-position notices. No national completeness,human legal review orindexing guarantee. Raw ZIP/XML remainprivate."
     }
   ]
 }
